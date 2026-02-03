@@ -5,8 +5,24 @@ import Footer from '@/components/Footer';
 import { FirebaseClientProvider } from '@/firebase';
 
 export const metadata: Metadata = {
-  title: 'Aureate Showcase | Premium Interior Design',
-  description: 'Exquisite interior design services for modern living. Aureate Interiors specializes in minimalist, classic, and industrial styles.',
+  title: 'Aureate Interiors | Luxury Dark Grey Interior Design in Thane',
+  description: 'Exquisite, high-end interior design services for modern living. Aureate Interiors specializes in dark-themed luxury residential and commercial transformations in Thane.',
+  keywords: ['Interior Design Thane', 'Luxury Interiors', 'Dark Grey Home Decor', 'Modern Home Design India', 'Aureate Designs'],
+  openGraph: {
+    title: 'Aureate Interiors | We Design To Inspire',
+    description: 'Transform your space with sophisticated dark-themed luxury interiors.',
+    url: 'https://aureatedesigns.com',
+    siteName: 'Aureate Interiors',
+    images: [
+      {
+        url: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=1600',
+        width: 1600,
+        height: 900,
+      },
+    ],
+    locale: 'en_IN',
+    type: 'website',
+  },
 };
 
 export default function RootLayout({

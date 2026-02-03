@@ -21,7 +21,6 @@ export default function Footer() {
     <footer className="bg-secondary border-t border-primary/20 mt-20">
       <div className="container mx-auto px-4 py-16 lg:py-24">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-16">
-          {/* Brand Column */}
           <div className="col-span-1">
             <Link href="/" className="flex items-center gap-3 mb-6">
               {logo && (
@@ -59,7 +58,6 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Links Column */}
           <div>
             <h3 className="font-headline font-semibold text-lg text-primary mb-8 uppercase tracking-widest">Explore</h3>
             <ul className="space-y-4 text-[11px] uppercase tracking-[0.2em]">
@@ -70,7 +68,6 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Studio Column */}
           <div>
             <h3 className="font-headline font-semibold text-lg text-primary mb-8 uppercase tracking-widest">Studio</h3>
             <ul className="space-y-6 text-sm">
@@ -86,25 +83,24 @@ export default function Footer() {
               <li className="flex flex-col space-y-2 text-muted-foreground">
                 <div className="flex items-center space-x-4">
                   <Phone className="h-5 w-5 text-primary shrink-0" />
-                  <span className="text-xs uppercase tracking-wider font-semibold">8097102555</span>
+                  <span className="text-xs uppercase tracking-wider font-bold">8097102555</span>
                 </div>
                 <div className="flex items-center space-x-4 pl-9">
-                  <span className="text-xs uppercase tracking-wider font-semibold">9137250026</span>
+                  <span className="text-xs uppercase tracking-wider font-bold">9137250026</span>
                 </div>
               </li>
               <li className="flex flex-col space-y-2 text-muted-foreground">
                 <div className="flex items-center space-x-4">
                   <Mail className="h-5 w-5 text-primary shrink-0" />
-                  <span className="text-xs uppercase tracking-wider">services.aureate@gmail.com</span>
+                  <span className="text-xs uppercase tracking-wider font-medium">services.aureate@gmail.com</span>
                 </div>
                 <div className="flex items-center space-x-4 pl-9">
-                  <span className="text-xs uppercase tracking-wider">aureate.team@gmail.com</span>
+                  <span className="text-xs uppercase tracking-wider font-medium">aureate.team@gmail.com</span>
                 </div>
               </li>
             </ul>
           </div>
 
-          {/* Newsletter Column */}
           <div>
             <h3 className="font-headline font-semibold text-lg text-primary mb-8 uppercase tracking-widest">Newsletter</h3>
             <p className="text-muted-foreground text-[10px] mb-6 uppercase tracking-widest">Receive exclusive design inspiration and studio insights.</p>

@@ -28,7 +28,7 @@ export default function ContactPage() {
     const message = formData.get('message') as string;
 
     const colRef = collection(db, 'contactFormEntries');
-    const newDocRef = doc(colRef); // Generate ID on client to satisfy rules
+    const newDocRef = doc(colRef);
 
     const entry = {
       id: newDocRef.id,
@@ -38,14 +38,13 @@ export default function ContactPage() {
       submissionDate: new Date().toISOString(),
     };
 
-    // Save to Firestore.
     setDocumentNonBlocking(newDocRef, entry, { merge: true });
     
     setTimeout(() => {
       setIsSubmitting(false);
       toast({
         title: "Inquiry Sent!",
-        description: `We've received your message. A copy of this inquiry has been sent to our design team and we will get back to you at ${email} shortly.`,
+        description: `We've received your message. Our design team will get back to you at ${email} shortly.`,
       });
       (e.target as HTMLFormElement).reset();
     }, 1000);
@@ -58,7 +57,7 @@ export default function ContactPage() {
           <span className="text-primary font-semibold uppercase tracking-[0.2em] text-xs mb-4 block">Get In Touch</span>
           <h1 className="text-5xl md:text-6xl font-bold mb-8 text-primary font-headline">Let's Design Your Future</h1>
           <p className="text-xl text-muted-foreground leading-relaxed">
-            Have a project in mind? We'd love to hear from you. Fill out the form below or reach out via our contact details.
+            Have a project in mind? We'd love to hear from you. Fill out the form below or reach out via our studio details.
           </p>
         </div>
 
@@ -84,7 +83,7 @@ export default function ContactPage() {
                   <h4 className="text-lg font-bold mb-2 text-white">Call Us</h4>
                   <p className="text-muted-foreground text-sm font-bold">8097102555</p>
                   <p className="text-muted-foreground text-sm font-bold">9137250026</p>
-                  <p className="text-muted-foreground mt-2 text-xs opacity-60">Mon - Fri: 9am - 6pm IST</p>
+                  <p className="text-muted-foreground mt-2 text-xs opacity-60 font-medium">Mon - Sat: 10am - 8pm IST</p>
                 </div>
               </div>
 
