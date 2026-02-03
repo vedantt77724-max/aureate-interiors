@@ -2,85 +2,85 @@
   "placeholderImages": [
     {
       "id": "hero-main",
-      "description": "Luxurious modern living room with gold accents",
-      "imageUrl": "https://images.unsplash.com/photo-1724582586529-62622e50c0b3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHh8NGh8bW9kZXJuJTIwaW50ZXJpbnxlbnwwfHx8fDE3NzAwODYzMzR8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "modern interior"
+      "description": "Luxurious modern living room with gold accents and high-end furniture",
+      "imageUrl": "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=1600",
+      "imageHint": "luxury interior"
     },
     {
       "id": "brand-logo",
-      "description": "Aureate Interiors Luxury Gold Logo",
-      "imageUrl": "https://images.unsplash.com/photo-1635405074683-96d6921a2a2c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxnb2xkJTIwYWJzdHJhY3R8ZW58MHx8fHwxNzcwMTQwMDAwfDA&ixlib=rb-4.1.0&q=80&w=200",
+      "description": "Aureate Interiors Luxury Gold Logo Concept",
+      "imageUrl": "https://images.unsplash.com/photo-1635405074683-96d6921a2a2c?q=80&w=400",
       "imageHint": "gold abstract"
     },
     {
       "id": "project-1",
-      "description": "Modern Minimalist Penthouse Living",
-      "imageUrl": "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=1080",
-      "imageHint": "luxury living room"
+      "description": "Modern Minimalist Penthouse with Floor-to-Ceiling Windows",
+      "imageUrl": "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=1080",
+      "imageHint": "modern living"
     },
     {
       "id": "project-2",
-      "description": "State-of-the-art Industrial Loft Kitchen",
+      "description": "Premium High-Gloss Modular Kitchen with Marble Island",
       "imageUrl": "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?q=80&w=1080",
-      "imageHint": "industrial kitchen"
+      "imageHint": "modern kitchen"
     },
     {
       "id": "project-3",
-      "description": "Classical French Provincial Bedroom",
+      "description": "Elegant Classical Bedroom with Gold Trim and Velvet Textures",
       "imageUrl": "https://images.unsplash.com/photo-1540518614846-7eded433c457?q=80&w=1080",
-      "imageHint": "classic bedroom"
+      "imageHint": "luxury bedroom"
     },
     {
       "id": "project-4",
-      "description": "Executive High-Tech Home Office",
+      "description": "High-Tech Executive Home Office with Custom Cabinetry",
       "imageUrl": "https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1080",
       "imageHint": "modern office"
     },
     {
       "id": "project-5",
-      "description": "Bespoke Art Deco Dining Room",
+      "description": "Bespoke Art Deco Dining Room with Luxury Chandelier",
       "imageUrl": "https://images.unsplash.com/photo-1534349762230-e0cadf78f5db?q=80&w=1080",
-      "imageHint": "dining room"
+      "imageHint": "luxury dining"
     },
     {
       "id": "project-6",
-      "description": "Spa-Inspired Contemporary Bathroom",
+      "description": "Spa-Inspired Contemporary Bathroom with Free-Standing Tub",
       "imageUrl": "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?q=80&w=1080",
       "imageHint": "modern bathroom"
     },
     {
       "id": "project-7",
-      "description": "Luxury Dining with Gold Accents",
+      "description": "Exquisite Dining Area with Gold Wall Accents",
       "imageUrl": "https://images.unsplash.com/photo-1615529328331-f8917597711f?q=80&w=1080",
       "imageHint": "elegant dining"
     },
     {
       "id": "project-8",
-      "description": "Modular Kitchen Premium Finish",
+      "description": "Sleek Ultra-Modern Modular Kitchen Design",
       "imageUrl": "https://images.unsplash.com/photo-1639405069836-f82aa6dcb900?q=80&w=1080",
-      "imageHint": "modern kitchen"
+      "imageHint": "modular kitchen"
     },
     {
       "id": "project-9",
-      "description": "Serene Balcony Retreat Swing",
+      "description": "Serene Balcony Retreat with Luxury Swing and Greenery",
       "imageUrl": "https://images.unsplash.com/photo-1621235380536-e01b312a0242?q=80&w=1080",
       "imageHint": "balcony swing"
     },
     {
       "id": "project-10",
-      "description": "Sophisticated Master Bedroom Study",
+      "description": "Sophisticated Master Bedroom Study Nook",
       "imageUrl": "https://images.unsplash.com/photo-1616594111701-a257a5f9c40b?q=80&w=1080",
-      "imageHint": "bedroom study"
+      "imageHint": "master bedroom"
     },
     {
       "id": "project-11",
-      "description": "Whimsical Kids Bedroom Shell Headboard",
+      "description": "Whimsical Kids Bedroom with Custom Headboard",
       "imageUrl": "https://images.unsplash.com/photo-1693034433366-57fbb0286641?q=80&w=1080",
       "imageHint": "kids bedroom"
     },
     {
       "id": "team-lead",
-      "description": "Lead Designer Portrait",
+      "description": "Prerna, Lead Designer and Visionary",
       "imageUrl": "https://images.unsplash.com/photo-1614317226858-a2bcad5498c0?q=80&w=1080",
       "imageHint": "professional designer"
     }

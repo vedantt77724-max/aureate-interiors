@@ -7,17 +7,17 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Button } from '@/components/ui/button';
 
 type Style = 'All' | 'Modern' | 'Minimalist' | 'Classic' | 'Industrial';
-type Room = 'All' | 'Living Room' | 'Kitchen' | 'Bedroom' | 'Office';
+type Room = 'All' | 'Living Room' | 'Kitchen' | 'Bedroom' | 'Office' | 'Outdoor';
 
 export default function ProjectsPage() {
   const [activeStyle, setActiveStyle] = useState<Style>('All');
   const [activeRoom, setActiveRoom] = useState<Room>('All');
 
   const styles: Style[] = ['All', 'Modern', 'Minimalist', 'Classic', 'Industrial'];
-  const rooms: Room[] = ['All', 'Living Room', 'Kitchen', 'Bedroom', 'Office'];
+  const rooms: Room[] = ['All', 'Living Room', 'Kitchen', 'Bedroom', 'Office', 'Outdoor'];
 
   // Categorizing projects for a rich gallery experience
-  const allProjects = PlaceHolderImages.filter(img => img.id.startsWith('project-')).map((p, i) => {
+  const allProjects = PlaceHolderImages.filter(img => img.id.startsWith('project-')).map((p) => {
     let style: Style = 'Modern';
     let room: Room = 'Living Room';
 
@@ -27,9 +27,9 @@ export default function ProjectsPage() {
     else if (p.id === 'project-4') { style = 'Modern'; room = 'Office'; }
     else if (p.id === 'project-5') { style = 'Classic'; room = 'Living Room'; }
     else if (p.id === 'project-6') { style = 'Modern'; room = 'Office'; }
-    else if (p.id === 'project-7') { style = 'Modern'; room = 'Living Room'; }
+    else if (p.id === 'project-7') { style = 'Classic'; room = 'Living Room'; }
     else if (p.id === 'project-8') { style = 'Modern'; room = 'Kitchen'; }
-    else if (p.id === 'project-9') { style = 'Modern'; room = 'Living Room'; }
+    else if (p.id === 'project-9') { style = 'Modern'; room = 'Outdoor'; }
     else if (p.id === 'project-10') { style = 'Modern'; room = 'Bedroom'; }
     else if (p.id === 'project-11') { style = 'Modern'; room = 'Bedroom'; }
 
@@ -49,7 +49,7 @@ export default function ProjectsPage() {
           <span className="text-secondary font-semibold uppercase tracking-[0.2em] text-xs mb-4 block">Portfolio</span>
           <h1 className="text-5xl md:text-6xl font-bold mb-8">Our Creative Portfolio</h1>
           <p className="text-xl text-muted-foreground leading-relaxed">
-            From urban lofts to countryside estates, explore our curated selection of award-winning interior transformations.
+            From urban lofts to luxury estates, explore our curated selection of award-winning interior transformations.
           </p>
         </div>
 
@@ -63,7 +63,7 @@ export default function ProjectsPage() {
                   key={style}
                   variant={activeStyle === style ? 'default' : 'outline'}
                   onClick={() => setActiveStyle(style)}
-                  className="rounded-full px-6"
+                  className="rounded-full px-6 transition-all"
                 >
                   {style}
                 </Button>
@@ -78,7 +78,7 @@ export default function ProjectsPage() {
                   key={room}
                   variant={activeRoom === room ? 'secondary' : 'outline'}
                   onClick={() => setActiveRoom(room)}
-                  className="rounded-full px-6"
+                  className="rounded-full px-6 transition-all"
                 >
                   {room}
                 </Button>
@@ -88,28 +88,29 @@ export default function ProjectsPage() {
         </div>
 
         {/* Gallery Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
           {filteredProjects.length > 0 ? (
             filteredProjects.map((project) => (
               <div key={project.id} className="group relative">
-                <div className="aspect-[4/5] relative rounded-2xl overflow-hidden shadow-lg bg-accent">
+                <div className="aspect-[4/5] relative rounded-3xl overflow-hidden shadow-2xl bg-accent border border-primary/10">
                   <Image
                     src={project.imageUrl}
                     alt={project.description}
                     fill
-                    className="object-cover group-hover:scale-110 transition-transform duration-700"
+                    className="object-cover group-hover:scale-110 transition-transform duration-1000"
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                     data-ai-hint={project.imageHint}
                   />
-                  <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-8">
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-8">
                     <div className="flex gap-2 mb-4">
-                      <span className="text-[10px] uppercase font-bold tracking-widest px-3 py-1 bg-primary text-white rounded-full">
+                      <span className="text-[10px] uppercase font-bold tracking-widest px-3 py-1 bg-primary text-primary-foreground rounded-full">
                         {project.style}
                       </span>
-                      <span className="text-[10px] uppercase font-bold tracking-widest px-3 py-1 bg-secondary text-white rounded-full">
+                      <span className="text-[10px] uppercase font-bold tracking-widest px-3 py-1 bg-secondary text-secondary-foreground rounded-full">
                         {project.room}
                       </span>
                     </div>
-                    <h3 className="text-white text-2xl font-bold">{project.description}</h3>
+                    <h3 className="text-white text-2xl font-bold leading-tight">{project.description}</h3>
                   </div>
                 </div>
               </div>

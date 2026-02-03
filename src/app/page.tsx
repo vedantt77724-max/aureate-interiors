@@ -86,9 +86,9 @@ export default function Home() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {featuredProjects.map((project, idx) => (
+            {featuredProjects.map((project) => (
               <div key={project.id} className="group cursor-pointer">
-                <div className="relative h-[450px] overflow-hidden rounded-2xl mb-6">
+                <div className="relative h-[450px] overflow-hidden rounded-2xl mb-6 shadow-xl border border-primary/10">
                   <Image
                     src={project.imageUrl}
                     alt={project.description}
@@ -96,7 +96,7 @@ export default function Home() {
                     className="object-cover group-hover:scale-110 transition-transform duration-700"
                     data-ai-hint={project.imageHint}
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-8">
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-8">
                     <p className="text-white text-lg font-medium">{project.description}</p>
                   </div>
                 </div>
@@ -112,12 +112,13 @@ export default function Home() {
       <section className="py-24 bg-secondary text-secondary-foreground">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            <div className="relative h-[500px] rounded-3xl overflow-hidden shadow-2xl">
+            <div className="relative h-[500px] rounded-3xl overflow-hidden shadow-2xl border border-primary/20">
               <Image 
-                src="https://picsum.photos/seed/aureate-why/800/800" 
+                src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1200" 
                 alt="Our Process" 
                 fill 
                 className="object-cover"
+                data-ai-hint="luxury house"
               />
             </div>
             <div>
@@ -200,14 +201,14 @@ export default function Home() {
       {/* CTA Section */}
       <section className="py-20">
         <div className="container mx-auto px-4">
-          <div className="bg-primary rounded-[3rem] p-12 md:p-20 text-center text-primary-foreground relative overflow-hidden">
+          <div className="bg-primary rounded-[3rem] p-12 md:p-20 text-center text-primary-foreground relative overflow-hidden shadow-2xl">
             <div className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/2 w-96 h-96 bg-white/10 rounded-full blur-3xl"></div>
             <div className="relative z-10">
               <h2 className="text-4xl md:text-5xl font-bold mb-6">Ready to redesign your world?</h2>
               <p className="text-xl text-primary-foreground/90 mb-10 max-w-2xl mx-auto">
                 Schedule a complimentary consultation with our design experts today and start the journey to your dream interior.
               </p>
-              <Button asChild size="lg" className="bg-white text-primary hover:bg-white/90 rounded-full px-10 py-7 text-lg font-semibold">
+              <Button asChild size="lg" className="bg-white text-primary hover:bg-white/90 rounded-full px-10 py-7 text-lg font-semibold shadow-xl">
                 <Link href="/contact">Book A Consultation</Link>
               </Button>
             </div>
