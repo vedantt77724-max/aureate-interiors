@@ -61,7 +61,7 @@ export default function ContactPage() {
                   <h4 className="text-lg font-bold mb-2">Call Us</h4>
                   <p className="text-muted-foreground">8097102555</p>
                   <p className="text-muted-foreground">9137250026</p>
-                  <p className="text-muted-foreground mt-2 text-xs opacity-70">Mon - Fri: 9am - 6pm PST</p>
+                  <p className="text-muted-foreground mt-2 text-xs opacity-70">Mon - Fri: 9am - 6pm IST</p>
                 </div>
               </div>
 
@@ -71,16 +71,19 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <h4 className="text-lg font-bold mb-2">Our Studio</h4>
-                  <p className="text-muted-foreground">123 Design Avenue, Suite 456</p>
-                  <p className="text-muted-foreground">Los Angeles, CA 90210</p>
+                  <p className="text-muted-foreground leading-relaxed">
+                    Fiona co operative housing society, Forest Ave, Anu Nagar,<br />
+                    Hiranandani Estate, Thane West, Thane,<br />
+                    Maharashtra 400607
+                  </p>
                 </div>
               </div>
             </div>
 
             {/* Map Placeholder */}
             <div className="rounded-3xl overflow-hidden h-64 relative bg-muted border border-border shadow-inner">
-               <div className="absolute inset-0 flex items-center justify-center text-muted-foreground font-medium italic">
-                 Interactive Studio Map Loading...
+               <div className="absolute inset-0 flex items-center justify-center text-muted-foreground font-medium italic p-8 text-center">
+                 Interactive Studio Map Loading for Thane Estate...
                </div>
             </div>
           </div>

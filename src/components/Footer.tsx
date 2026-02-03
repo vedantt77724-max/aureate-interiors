@@ -72,7 +72,12 @@ export default function Footer() {
             <ul className="space-y-6 text-sm">
               <li className="flex items-start space-x-4 text-muted-foreground leading-relaxed">
                 <MapPin className="h-5 w-5 text-primary shrink-0" />
-                <span className="text-xs uppercase tracking-wider">123 Design Avenue, Suite 456<br />Los Angeles, CA 90210</span>
+                <span className="text-xs uppercase tracking-wider leading-relaxed">
+                  Fiona co operative housing society,<br />
+                  Forest Ave, Anu Nagar,<br />
+                  Hiranandani Estate, Thane West,<br />
+                  Thane, Maharashtra 400607
+                </span>
               </li>
               <li className="flex flex-col space-y-2 text-muted-foreground">
                 <div className="flex items-center space-x-4">
