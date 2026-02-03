@@ -41,7 +41,7 @@ export default function Footer() {
               We design to inspire. Crafting timeless interiors that reflect your unique story with modern elegance and functional luxury.
             </p>
             <div className="flex space-x-6">
-              <Link href={instagramLink} target="_blank" rel="noopener noreferrer" className="text-primary hover:text-white transition-all transform hover:scale-110">
+              <Link href={instagramLink} target="_blank" rel="noopener noreferrer" className="text-primary hover:text-white transition-all transform hover:scale-110" aria-label="Follow us on Instagram">
                 <Instagram className="h-6 w-6" />
               </Link>
               <Link href="#" className="text-primary/60 hover:text-primary transition-colors">
