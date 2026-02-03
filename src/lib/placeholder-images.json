@@ -2,9 +2,9 @@
   "placeholderImages": [
     {
       "id": "hero-main",
-      "description": "Luxurious modern living room with gold accents and high-end furniture",
-      "imageUrl": "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=1600",
-      "imageHint": "luxury interior"
+      "description": "Luxurious modern living room with sophisticated grey tones and designer furniture",
+      "imageUrl": "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=1600",
+      "imageHint": "grey luxury interior"
     },
     {
       "id": "brand-logo",

@@ -63,7 +63,7 @@ export default function Footer() {
           {/* Links Column */}
           <div>
             <h3 className="font-headline font-semibold text-lg text-primary mb-8 uppercase tracking-widest">Explore</h3>
-            <ul className="space-y-4 text-[10px] uppercase tracking-[0.2em]">
+            <ul className="space-y-4 text-[11px] uppercase tracking-[0.2em]">
               <li><Link href="/projects" className="text-muted-foreground hover:text-primary transition-colors">Portfolio</Link></li>
               <li><Link href="/services" className="text-muted-foreground hover:text-primary transition-colors">Expertise</Link></li>
               <li><Link href="/about" className="text-muted-foreground hover:text-primary transition-colors">The Studio</Link></li>
@@ -109,13 +109,13 @@ export default function Footer() {
           <div>
             <h3 className="font-headline font-semibold text-lg text-primary mb-8 uppercase tracking-widest">Newsletter</h3>
             <p className="text-muted-foreground text-[10px] mb-6 uppercase tracking-widest">Receive exclusive design inspiration and studio insights.</p>
-            <form className="flex flex-col space-y-3">
+            <form className="flex flex-col space-y-3" onSubmit={(e) => e.preventDefault()}>
               <input 
                 type="email" 
                 placeholder="Email Address" 
                 className="bg-background border border-primary/20 rounded-none px-4 py-3 text-xs w-full focus:outline-none focus:ring-1 focus:ring-primary placeholder:text-muted-foreground/50 text-white uppercase tracking-widest"
               />
-              <button type="button" className="bg-primary text-primary-foreground px-6 py-3 rounded-none text-[10px] font-bold uppercase tracking-[0.2em] hover:bg-primary/90 transition-colors shadow-lg">
+              <button type="submit" className="bg-primary text-primary-foreground px-6 py-3 rounded-none text-[10px] font-bold uppercase tracking-[0.2em] hover:bg-primary/90 transition-colors shadow-lg">
                 Subscribe
               </button>
             </form>
