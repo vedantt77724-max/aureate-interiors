@@ -9,8 +9,8 @@ import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { Label } from '@/components/ui/label';
 import { useFirestore } from '@/firebase';
-import { collection } from 'firebase/firestore';
-import { addDocumentNonBlocking } from '@/firebase/non-blocking-updates';
+import { collection, doc } from 'firebase/firestore';
+import { setDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 
 export default function ContactPage() {
   const { toast } = useToast();
@@ -28,7 +28,12 @@ export default function ContactPage() {
     const interest = formData.get('interest') as string;
     const message = formData.get('message') as string;
 
+    // To satisfy security rules, we generate the ID client-side and include it in the document
+    const colRef = collection(db, 'contactFormEntries');
+    const newDocRef = doc(colRef);
+
     const entry = {
+      id: newDocRef.id,
       name,
       email,
       message: `Interest: ${interest}\nPhone: ${phone}\nDetails: ${message}`,
@@ -36,8 +41,8 @@ export default function ContactPage() {
     };
 
     try {
-      const colRef = collection(db, 'contactFormEntries');
-      addDocumentNonBlocking(colRef, entry);
+      // Use setDocumentNonBlocking to perform the write
+      setDocumentNonBlocking(newDocRef, entry, { merge: true });
       
       // Provide immediate feedback while the write happens in the background
       setTimeout(() => {
