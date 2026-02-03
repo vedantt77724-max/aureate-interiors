@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from 'next/link';
@@ -25,7 +24,7 @@ export default function Navbar() {
     <nav className="sticky top-0 z-50 bg-background/95 backdrop-blur-md border-b border-primary/20">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-24">
-          {/* Brand Logo and Name with significant margin to the right to prevent overlap with nav links */}
+          {/* Brand Logo and Name */}
           <div className="flex-shrink-0 lg:mr-40"> 
             <Link href="/" className="flex items-center gap-5 group">
               {logo && (
@@ -69,7 +68,7 @@ export default function Navbar() {
               >
                 <Instagram className="h-6 w-6" />
               </Link>
-              <Button asChild className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-none px-10 h-12 uppercase text-[10px] tracking-[0.3em] font-bold shadow-gold">
+              <Button asChild className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-none px-10 h-12 uppercase text-[10px] tracking-[0.3em] font-bold shadow-lg">
                 <Link href="/contact">Inquire</Link>
               </Button>
             </div>

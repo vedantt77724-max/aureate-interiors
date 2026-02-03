@@ -1,5 +1,4 @@
-
-'use client';
+"use client";
 
 import Link from 'next/link';
 import Image from 'next/image';
@@ -22,7 +21,8 @@ export default function Footer() {
     <footer className="bg-secondary border-t border-primary/20 mt-20">
       <div className="container mx-auto px-4 py-16 lg:py-24">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-16">
-          <div className="col-span-1 md:col-span-1">
+          {/* Brand Column */}
+          <div className="col-span-1">
             <Link href="/" className="flex items-center gap-3 mb-6">
               {logo && (
                 <div className="relative w-10 h-10 overflow-hidden rounded-full border border-primary/30">
@@ -59,6 +59,7 @@ export default function Footer() {
             </div>
           </div>
 
+          {/* Links Column */}
           <div>
             <h3 className="font-headline font-semibold text-lg text-primary mb-8 uppercase tracking-widest">Explore</h3>
             <ul className="space-y-4 text-[10px] uppercase tracking-[0.2em]">
@@ -69,6 +70,7 @@ export default function Footer() {
             </ul>
           </div>
 
+          {/* Studio Column */}
           <div>
             <h3 className="font-headline font-semibold text-lg text-primary mb-8 uppercase tracking-widest">Studio</h3>
             <ul className="space-y-6 text-sm">
@@ -102,6 +104,7 @@ export default function Footer() {
             </ul>
           </div>
 
+          {/* Newsletter Column */}
           <div>
             <h3 className="font-headline font-semibold text-lg text-primary mb-8 uppercase tracking-widest">Newsletter</h3>
             <p className="text-muted-foreground text-[10px] mb-6 uppercase tracking-widest">Receive exclusive design inspiration and studio insights.</p>
@@ -109,7 +112,7 @@ export default function Footer() {
               <input 
                 type="email" 
                 placeholder="Email Address" 
-                className="bg-background border border-primary/20 rounded-none px-4 py-3 text-xs w-full focus:outline-none focus:ring-1 focus:ring-primary placeholder:text-muted-foreground/50 uppercase tracking-widest"
+                className="bg-background border border-primary/20 rounded-none px-4 py-3 text-xs w-full focus:outline-none focus:ring-1 focus:ring-primary placeholder:text-muted-foreground/50 text-white uppercase tracking-widest"
               />
               <button className="bg-primary text-primary-foreground px-6 py-3 rounded-none text-[10px] font-bold uppercase tracking-[0.2em] hover:bg-primary/90 transition-colors shadow-lg">
                 Subscribe
