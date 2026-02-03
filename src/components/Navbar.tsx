@@ -25,7 +25,7 @@ export default function Navbar() {
     <nav className="sticky top-0 z-50 bg-background/95 backdrop-blur-md border-b border-primary/20">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-24">
-          {/* Brand Logo and Name with significant margin to the right */}
+          {/* Brand Logo and Name with significant margin to the right to prevent overlap with nav links */}
           <div className="flex-shrink-0 lg:mr-40"> 
             <Link href="/" className="flex items-center gap-5 group">
               {logo && (

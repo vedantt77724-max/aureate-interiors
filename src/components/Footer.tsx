@@ -15,7 +15,6 @@ export default function Footer() {
     setMounted(true);
   }, []);
 
-  const currentYear = mounted ? new Date().getFullYear() : '';
   const instagramLink = "https://www.instagram.com/aureatedesignsbyprerna?igsh=enFqZzBiYzJycDYy&utm_source=qr";
 
   return (
@@ -41,7 +40,13 @@ export default function Footer() {
               We design to inspire. Crafting timeless interiors that reflect your unique story with modern elegance and functional luxury.
             </p>
             <div className="flex space-x-6">
-              <Link href={instagramLink} target="_blank" rel="noopener noreferrer" className="text-primary hover:text-white transition-all transform hover:scale-110" aria-label="Follow us on Instagram">
+              <Link 
+                href={instagramLink} 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                className="text-primary hover:text-white transition-all transform hover:scale-110" 
+                aria-label="Follow us on Instagram"
+              >
                 <Instagram className="h-6 w-6" />
               </Link>
               <Link href="#" className="text-primary/60 hover:text-primary transition-colors">
@@ -98,7 +103,7 @@ export default function Footer() {
         </div>
 
         <div className="border-t border-primary/10 mt-20 pt-10 flex flex-col md:flex-row justify-between items-center text-[9px] uppercase tracking-[0.3em] text-muted-foreground/60">
-          <p>© {currentYear} Aureate Interiors. We Design To Inspire.</p>
+          <p>© {mounted ? new Date().getFullYear() : ''} Aureate Interiors. We Design To Inspire.</p>
           <div className="flex space-x-8 mt-6 md:mt-0">
             <Link href="#" className="hover:text-primary">Privacy Policy</Link>
             <Link href="#" className="hover:text-primary">Terms of Service</Link>
