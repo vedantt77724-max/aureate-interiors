@@ -5,45 +5,59 @@
 
 @layer base {
   :root {
-    --background: 60 56% 95%;
-    --foreground: 20 10% 10%;
-    --card: 0 0% 100%;
-    --card-foreground: 20 10% 10%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 20 10% 10%;
-    --primary: 28 52% 65%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 195 37% 44%;
+    /* Base theme inspired by the logo's deep teal and gold */
+    --background: 180 100% 6%;
+    --foreground: 0 0% 98%;
+    
+    --card: 180 100% 8%;
+    --card-foreground: 0 0% 98%;
+    
+    --popover: 180 100% 7%;
+    --popover-foreground: 0 0% 98%;
+    
+    /* Aureate Gold */
+    --primary: 46 65% 52%;
+    --primary-foreground: 180 100% 6%;
+    
+    /* Deep Teal variants */
+    --secondary: 180 100% 15%;
     --secondary-foreground: 0 0% 98%;
-    --muted: 60 20% 90%;
-    --muted-foreground: 20 10% 40%;
-    --accent: 195 37% 94%;
-    --accent-foreground: 195 37% 44%;
+    
+    --muted: 180 50% 12%;
+    --muted-foreground: 180 10% 70%;
+    
+    --accent: 180 80% 12%;
+    --accent-foreground: 46 65% 52%;
+    
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 28 52% 85%;
-    --input: 28 52% 90%;
-    --ring: 28 52% 65%;
-    --radius: 0.75rem;
+    
+    --border: 180 50% 15%;
+    --input: 180 50% 15%;
+    --ring: 46 65% 52%;
+    
+    --radius: 0.5rem;
   }
+
   .dark {
-    --background: 20 10% 10%;
-    --foreground: 60 56% 95%;
-    --card: 20 10% 12%;
-    --card-foreground: 60 56% 95%;
-    --popover: 20 10% 12%;
-    --popover-foreground: 60 56% 95%;
-    --primary: 28 52% 65%;
-    --primary-foreground: 20 10% 10%;
-    --secondary: 195 37% 44%;
-    --secondary-foreground: 60 56% 95%;
-    --muted: 20 10% 20%;
-    --muted-foreground: 20 10% 60%;
-    --accent: 195 37% 20%;
-    --accent-foreground: 195 37% 90%;
-    --border: 20 10% 20%;
-    --input: 20 10% 20%;
-    --ring: 28 52% 65%;
+    /* Keep it consistent as the logo suggests a naturally dark/luxury theme */
+    --background: 180 100% 4%;
+    --foreground: 0 0% 98%;
+    --card: 180 100% 6%;
+    --card-foreground: 0 0% 98%;
+    --popover: 180 100% 5%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 46 65% 52%;
+    --primary-foreground: 180 100% 4%;
+    --secondary: 180 100% 12%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 180 50% 10%;
+    --muted-foreground: 180 10% 65%;
+    --accent: 180 80% 10%;
+    --accent-foreground: 46 65% 52%;
+    --border: 180 50% 12%;
+    --input: 180 50% 12%;
+    --ring: 46 65% 52%;
   }
 }
 
@@ -55,6 +69,6 @@
     @apply bg-background text-foreground font-body;
   }
   h1, h2, h3, h4, h5, h6 {
-    @apply font-headline;
+    @apply font-headline tracking-tight;
   }
 }
