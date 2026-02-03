@@ -9,12 +9,13 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export default function Footer() {
   const logo = PlaceHolderImages.find(img => img.id === 'brand-logo');
-  const [currentYear, setCurrentYear] = useState<string>('');
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    setCurrentYear(new Date().getFullYear().toString());
+    setMounted(true);
   }, []);
 
+  const currentYear = mounted ? new Date().getFullYear().toString() : '';
   const instagramLink = "https://www.instagram.com/aureatedesignsbyprerna?igsh=enFqZzBiYzJycDYy&utm_source=qr";
 
   return (

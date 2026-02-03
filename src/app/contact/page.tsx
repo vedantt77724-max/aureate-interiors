@@ -29,7 +29,7 @@ export default function ContactPage() {
     const message = formData.get('message') as string;
 
     const colRef = collection(db, 'contactFormEntries');
-    const newDocRef = doc(colRef);
+    const newDocRef = doc(colRef); // Generate ID on client to satisfy rules
 
     const entry = {
       id: newDocRef.id,
