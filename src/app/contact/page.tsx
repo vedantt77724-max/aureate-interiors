@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from 'react';
@@ -7,24 +8,54 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { Label } from '@/components/ui/label';
+import { useFirestore } from '@/firebase';
+import { collection } from 'firebase/firestore';
+import { addDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 
 export default function ContactPage() {
   const { toast } = useToast();
+  const db = useFirestore();
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsSubmitting(true);
     
-    // Simulate API call
-    setTimeout(() => {
+    const formData = new FormData(e.currentTarget);
+    const name = formData.get('name') as string;
+    const email = formData.get('email') as string;
+    const phone = formData.get('phone') as string;
+    const interest = formData.get('interest') as string;
+    const message = formData.get('message') as string;
+
+    const entry = {
+      name,
+      email,
+      message: `Interest: ${interest}\nPhone: ${phone}\nDetails: ${message}`,
+      submissionDate: new Date().toISOString(),
+    };
+
+    try {
+      const colRef = collection(db, 'contactFormEntries');
+      addDocumentNonBlocking(colRef, entry);
+      
+      // Provide immediate feedback while the write happens in the background
+      setTimeout(() => {
+        setIsSubmitting(false);
+        toast({
+          title: "Inquiry Sent!",
+          description: "We've received your message and will get back to you at " + email + " shortly.",
+        });
+        (e.target as HTMLFormElement).reset();
+      }, 1000);
+    } catch (error) {
       setIsSubmitting(false);
       toast({
-        title: "Message Sent!",
-        description: "We've received your inquiry and will get back to you within 24 hours.",
+        variant: "destructive",
+        title: "Submission Error",
+        description: "There was a problem sending your inquiry. Please try again or call us directly.",
       });
-      (e.target as HTMLFormElement).reset();
-    }, 1500);
+    }
   };
 
   return (
@@ -95,22 +126,22 @@ export default function ContactPage() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="space-y-2">
                     <Label htmlFor="name">Full Name</Label>
-                    <Input id="name" placeholder="John Doe" required className="bg-accent/50 border-border" />
+                    <Input id="name" name="name" placeholder="John Doe" required className="bg-accent/50 border-border" />
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="email">Email Address</Label>
-                    <Input id="email" type="email" placeholder="john@example.com" required className="bg-accent/50 border-border" />
+                    <Input id="email" name="email" type="email" placeholder="john@example.com" required className="bg-accent/50 border-border" />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="space-y-2">
                     <Label htmlFor="phone">Phone Number</Label>
-                    <Input id="phone" placeholder="Enter your phone number" className="bg-accent/50 border-border" />
+                    <Input id="phone" name="phone" placeholder="Enter your phone number" className="bg-accent/50 border-border" />
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="interest">Interested In</Label>
-                    <select id="interest" className="flex h-10 w-full rounded-md border border-border bg-accent/50 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary">
+                    <select id="interest" name="interest" className="flex h-10 w-full rounded-md border border-border bg-accent/50 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary">
                       <option>Residential Design</option>
                       <option>Commercial Design</option>
                       <option>Renovation</option>
@@ -121,7 +152,7 @@ export default function ContactPage() {
 
                 <div className="space-y-2">
                   <Label htmlFor="message">Project Details</Label>
-                  <Textarea id="message" placeholder="Tell us about your space and vision..." required className="min-h-[150px] bg-accent/50 border-border" />
+                  <Textarea id="message" name="message" placeholder="Tell us about your space and vision..." required className="min-h-[150px] bg-accent/50 border-border" />
                 </div>
 
                 <Button 
