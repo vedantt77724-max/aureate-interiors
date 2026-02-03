@@ -62,33 +62,6 @@ export default function AboutPage() {
             ))}
           </div>
         </div>
-
-        {/* Team Section */}
-        <div>
-          <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
-            <div className="max-w-2xl">
-              <span className="text-secondary font-semibold uppercase tracking-[0.2em] text-xs mb-4 block">The Experts</span>
-              <h2 className="text-4xl md:text-5xl font-bold">Meet the Visionaries</h2>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {[
-              { name: "Sophia Aureate", role: "Creative Director", img: "https://picsum.photos/seed/team1/400/500" },
-              { name: "Julian Thorne", role: "Lead Architect", img: "https://picsum.photos/seed/team2/400/500" },
-              { name: "Elena Brooks", role: "Interior Stylist", img: "https://picsum.photos/seed/team3/400/500" },
-              { name: "Marcus Vane", role: "Project Manager", img: "https://picsum.photos/seed/team4/400/500" }
-            ].map((member, i) => (
-              <div key={i} className="group">
-                <div className="relative h-80 rounded-2xl overflow-hidden mb-6">
-                  <Image src={member.img} alt={member.name} fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
-                </div>
-                <h3 className="text-xl font-bold mb-1">{member.name}</h3>
-                <p className="text-primary text-sm uppercase tracking-widest font-medium">{member.role}</p>
-              </div>
-            ))}
-          </div>
-        </div>
       </div>
     </div>
   );
