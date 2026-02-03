@@ -1,3 +1,4 @@
+
 # Aureate Interiors | Luxury Showcase
 
 This is your professional interior design showcase and management platform.
