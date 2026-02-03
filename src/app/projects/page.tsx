@@ -16,12 +16,25 @@ export default function ProjectsPage() {
   const styles: Style[] = ['All', 'Modern', 'Minimalist', 'Classic', 'Industrial'];
   const rooms: Room[] = ['All', 'Living Room', 'Kitchen', 'Bedroom', 'Office'];
 
-  // Manually assigning categories for demo purposes
-  const allProjects = PlaceHolderImages.filter(img => img.id.startsWith('project-')).map((p, i) => ({
-    ...p,
-    style: styles[(i % (styles.length - 1)) + 1],
-    room: rooms[(i % (rooms.length - 1)) + 1],
-  }));
+  // Categorizing projects for a rich gallery experience
+  const allProjects = PlaceHolderImages.filter(img => img.id.startsWith('project-')).map((p, i) => {
+    let style: Style = 'Modern';
+    let room: Room = 'Living Room';
+
+    if (p.id === 'project-1') { style = 'Minimalist'; room = 'Living Room'; }
+    else if (p.id === 'project-2') { style = 'Industrial'; room = 'Kitchen'; }
+    else if (p.id === 'project-3') { style = 'Classic'; room = 'Bedroom'; }
+    else if (p.id === 'project-4') { style = 'Modern'; room = 'Office'; }
+    else if (p.id === 'project-5') { style = 'Classic'; room = 'Living Room'; }
+    else if (p.id === 'project-6') { style = 'Modern'; room = 'Office'; }
+    else if (p.id === 'project-7') { style = 'Modern'; room = 'Living Room'; }
+    else if (p.id === 'project-8') { style = 'Modern'; room = 'Kitchen'; }
+    else if (p.id === 'project-9') { style = 'Modern'; room = 'Living Room'; }
+    else if (p.id === 'project-10') { style = 'Modern'; room = 'Bedroom'; }
+    else if (p.id === 'project-11') { style = 'Modern'; room = 'Bedroom'; }
+
+    return { ...p, style, room };
+  });
 
   const filteredProjects = allProjects.filter(p => {
     const styleMatch = activeStyle === 'All' || p.style === activeStyle;
