@@ -36,18 +36,18 @@ export default function Footer() {
               )}
               <span className="font-headline text-2xl font-bold text-primary tracking-widest uppercase">AUREATE</span>
             </Link>
-            <p className="text-muted-foreground text-xs leading-relaxed mb-8 max-w-xs uppercase tracking-wider opacity-70">
+            <p className="text-muted-foreground text-[10px] leading-relaxed mb-8 max-w-xs uppercase tracking-widest opacity-70">
               We design to inspire. Crafting timeless interiors that reflect your unique story with modern elegance and functional luxury.
             </p>
             <div className="flex space-x-6">
-              <Link href={instagramLink} target="_blank" rel="noopener noreferrer" className="text-primary/60 hover:text-primary transition-colors">
-                <Instagram className="h-5 w-5" />
+              <Link href={instagramLink} target="_blank" rel="noopener noreferrer" className="text-primary hover:text-white transition-all transform hover:scale-110">
+                <Instagram className="h-6 w-6" />
               </Link>
               <Link href="#" className="text-primary/60 hover:text-primary transition-colors">
-                <Facebook className="h-5 w-5" />
+                <Facebook className="h-6 w-6" />
               </Link>
               <Link href="#" className="text-primary/60 hover:text-primary transition-colors">
-                <Twitter className="h-5 w-5" />
+                <Twitter className="h-6 w-6" />
               </Link>
             </div>
           </div>
@@ -67,29 +67,29 @@ export default function Footer() {
             <ul className="space-y-6 text-sm">
               <li className="flex items-start space-x-4 text-muted-foreground leading-relaxed">
                 <MapPin className="h-5 w-5 text-primary shrink-0" />
-                <span className="text-xs">123 Design Avenue, Suite 456<br />Los Angeles, CA 90210</span>
+                <span className="text-xs uppercase tracking-wider">123 Design Avenue, Suite 456<br />Los Angeles, CA 90210</span>
               </li>
               <li className="flex items-center space-x-4 text-muted-foreground">
                 <Phone className="h-5 w-5 text-primary shrink-0" />
-                <span className="text-xs">+1 (555) 123-4567</span>
+                <span className="text-xs uppercase tracking-wider">+1 (555) 123-4567</span>
               </li>
               <li className="flex items-center space-x-4 text-muted-foreground">
                 <Mail className="h-5 w-5 text-primary shrink-0" />
-                <span className="text-xs">concierge@aureate.design</span>
+                <span className="text-xs uppercase tracking-wider">concierge@aureate.design</span>
               </li>
             </ul>
           </div>
 
           <div>
             <h3 className="font-headline font-semibold text-lg text-primary mb-8 uppercase tracking-widest">Newsletter</h3>
-            <p className="text-muted-foreground text-xs mb-6 uppercase tracking-wider">Receive exclusive design inspiration and studio insights.</p>
+            <p className="text-muted-foreground text-[10px] mb-6 uppercase tracking-widest">Receive exclusive design inspiration and studio insights.</p>
             <form className="flex flex-col space-y-3">
               <input 
                 type="email" 
                 placeholder="Email Address" 
                 className="bg-background border border-primary/20 rounded-none px-4 py-3 text-xs w-full focus:outline-none focus:ring-1 focus:ring-primary placeholder:text-muted-foreground/50 uppercase tracking-widest"
               />
-              <button className="bg-primary text-primary-foreground px-6 py-3 rounded-none text-[10px] font-bold uppercase tracking-[0.2em] hover:bg-primary/90 transition-colors">
+              <button className="bg-primary text-primary-foreground px-6 py-3 rounded-none text-[10px] font-bold uppercase tracking-[0.2em] hover:bg-primary/90 transition-colors shadow-lg">
                 Subscribe
               </button>
             </form>
@@ -97,7 +97,7 @@ export default function Footer() {
         </div>
 
         <div className="border-t border-primary/10 mt-20 pt-10 flex flex-col md:flex-row justify-between items-center text-[9px] uppercase tracking-[0.3em] text-muted-foreground/60">
-          <p>© {currentYear || '...'} Aureate Interiors. We Design To Inspire.</p>
+          <p>© {currentYear || ''} Aureate Interiors. We Design To Inspire.</p>
           <div className="flex space-x-8 mt-6 md:mt-0">
             <Link href="#" className="hover:text-primary">Privacy Policy</Link>
             <Link href="#" className="hover:text-primary">Terms of Service</Link>
