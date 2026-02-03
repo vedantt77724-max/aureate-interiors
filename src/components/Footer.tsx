@@ -1,17 +1,32 @@
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { Instagram, Facebook, Twitter, Mail, Phone, MapPin } from 'lucide-react';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export default function Footer() {
+  const logo = PlaceHolderImages.find(img => img.id === 'brand-logo');
+
   return (
     <footer className="bg-secondary border-t border-primary/20 mt-20">
       <div className="container mx-auto px-4 py-16 lg:py-24">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-16">
           <div className="col-span-1 md:col-span-1">
-            <Link href="/" className="font-headline text-3xl font-bold text-primary mb-6 block tracking-widest">
-              AUREATE
+            <Link href="/" className="flex items-center gap-3 mb-6">
+              {logo && (
+                <div className="relative w-10 h-10 overflow-hidden rounded-full border border-primary/30">
+                  <Image 
+                    src={logo.imageUrl} 
+                    alt="Aureate Logo" 
+                    fill 
+                    className="object-cover"
+                    data-ai-hint={logo.imageHint}
+                  />
+                </div>
+              )}
+              <span className="font-headline text-2xl font-bold text-primary tracking-widest uppercase">AUREATE</span>
             </Link>
-            <p className="text-muted-foreground text-sm leading-relaxed mb-8 max-w-xs">
+            <p className="text-muted-foreground text-xs leading-relaxed mb-8 max-w-xs uppercase tracking-wider opacity-70">
               We design to inspire. Crafting timeless interiors that reflect your unique story with modern elegance and functional luxury.
             </p>
             <div className="flex space-x-6">
@@ -28,8 +43,8 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="font-headline font-semibold text-xl text-primary mb-8 uppercase tracking-widest">Explore</h3>
-            <ul className="space-y-4 text-xs uppercase tracking-widest">
+            <h3 className="font-headline font-semibold text-lg text-primary mb-8 uppercase tracking-widest">Explore</h3>
+            <ul className="space-y-4 text-[10px] uppercase tracking-[0.2em]">
               <li><Link href="/projects" className="text-muted-foreground hover:text-primary transition-colors">Portfolio</Link></li>
               <li><Link href="/services" className="text-muted-foreground hover:text-primary transition-colors">Expertise</Link></li>
               <li><Link href="/about" className="text-muted-foreground hover:text-primary transition-colors">The Studio</Link></li>
@@ -38,40 +53,40 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="font-headline font-semibold text-xl text-primary mb-8 uppercase tracking-widest">Studio</h3>
+            <h3 className="font-headline font-semibold text-lg text-primary mb-8 uppercase tracking-widest">Studio</h3>
             <ul className="space-y-6 text-sm">
               <li className="flex items-start space-x-4 text-muted-foreground leading-relaxed">
                 <MapPin className="h-5 w-5 text-primary shrink-0" />
-                <span>123 Design Avenue, Suite 456<br />Los Angeles, CA 90210</span>
+                <span className="text-xs">123 Design Avenue, Suite 456<br />Los Angeles, CA 90210</span>
               </li>
               <li className="flex items-center space-x-4 text-muted-foreground">
                 <Phone className="h-5 w-5 text-primary shrink-0" />
-                <span>+1 (555) 123-4567</span>
+                <span className="text-xs">+1 (555) 123-4567</span>
               </li>
               <li className="flex items-center space-x-4 text-muted-foreground">
                 <Mail className="h-5 w-5 text-primary shrink-0" />
-                <span>concierge@aureate.design</span>
+                <span className="text-xs">concierge@aureate.design</span>
               </li>
             </ul>
           </div>
 
           <div>
-            <h3 className="font-headline font-semibold text-xl text-primary mb-8 uppercase tracking-widest">Newsletter</h3>
-            <p className="text-muted-foreground text-sm mb-6">Receive exclusive design inspiration and studio insights.</p>
+            <h3 className="font-headline font-semibold text-lg text-primary mb-8 uppercase tracking-widest">Newsletter</h3>
+            <p className="text-muted-foreground text-xs mb-6 uppercase tracking-wider">Receive exclusive design inspiration and studio insights.</p>
             <form className="flex flex-col space-y-3">
               <input 
                 type="email" 
                 placeholder="Email Address" 
-                className="bg-background border border-primary/20 rounded-none px-4 py-3 text-sm w-full focus:outline-none focus:ring-1 focus:ring-primary placeholder:text-muted-foreground/50"
+                className="bg-background border border-primary/20 rounded-none px-4 py-3 text-xs w-full focus:outline-none focus:ring-1 focus:ring-primary placeholder:text-muted-foreground/50 uppercase tracking-widest"
               />
-              <button className="bg-primary text-primary-foreground px-6 py-3 rounded-none text-xs font-bold uppercase tracking-widest hover:bg-primary/90 transition-colors">
+              <button className="bg-primary text-primary-foreground px-6 py-3 rounded-none text-[10px] font-bold uppercase tracking-[0.2em] hover:bg-primary/90 transition-colors">
                 Subscribe
               </button>
             </form>
           </div>
         </div>
 
-        <div className="border-t border-primary/10 mt-20 pt-10 flex flex-col md:flex-row justify-between items-center text-[10px] uppercase tracking-[0.2em] text-muted-foreground/60">
+        <div className="border-t border-primary/10 mt-20 pt-10 flex flex-col md:flex-row justify-between items-center text-[9px] uppercase tracking-[0.3em] text-muted-foreground/60">
           <p>© {new Date().getFullYear()} Aureate Interiors. We Design To Inspire.</p>
           <div className="flex space-x-8 mt-6 md:mt-0">
             <Link href="#" className="hover:text-primary">Privacy Policy</Link>

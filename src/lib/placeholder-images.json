@@ -3,8 +3,14 @@
     {
       "id": "hero-main",
       "description": "Luxurious modern living room with gold accents",
-      "imageUrl": "https://images.unsplash.com/photo-1724582586529-62622e50c0b3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxtb2Rlcm4lMjBpbnRlcmlvcnxlbnwwfHx8fDE3NzAwODYzMzR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1724582586529-62622e50c0b3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHh8NGh8bW9kZXJuJTIwaW50ZXJpbnxlbnwwfHx8fDE3NzAwODYzMzR8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "modern interior"
+    },
+    {
+      "id": "brand-logo",
+      "description": "Aureate Interiors Brand Logo",
+      "imageUrl": "https://images.unsplash.com/photo-1549488344-1f9b8d2bd1f3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxnb2xkZW4lMjBsb2dvfGVufDB8fHx8MTc3MDEzOTU2NXww&ixlib=rb-4.1.0&q=80&w=200",
+      "imageHint": "golden logo"
     },
     {
       "id": "project-1",

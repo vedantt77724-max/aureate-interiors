@@ -2,12 +2,15 @@
 "use client";
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const logo = PlaceHolderImages.find(img => img.id === 'brand-logo');
 
   const navLinks = [
     { name: 'Home', href: '/' },
@@ -21,24 +24,39 @@ export default function Navbar() {
     <nav className="sticky top-0 z-50 bg-background/95 backdrop-blur-md border-b border-primary/20">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-24">
-          <div className="flex-shrink-0 flex flex-col items-center md:items-start">
-            <Link href="/" className="font-headline text-3xl font-bold text-primary tracking-widest flex flex-col leading-none">
-              <span>AUREATE</span>
-              <span className="text-[10px] font-body tracking-[0.3em] text-foreground mt-1 uppercase opacity-80">Interiors</span>
+          <div className="flex-shrink-0">
+            <Link href="/" className="flex items-center gap-4 group">
+              {logo && (
+                <div className="relative w-12 h-12 overflow-hidden rounded-full border border-primary/30 group-hover:border-primary transition-colors">
+                  <Image 
+                    src={logo.imageUrl} 
+                    alt="Aureate Logo" 
+                    fill 
+                    className="object-cover"
+                    data-ai-hint={logo.imageHint}
+                  />
+                </div>
+              )}
+              <div className="flex flex-col leading-none">
+                <span className="font-headline text-2xl font-bold text-primary tracking-widest uppercase">Aureate</span>
+                <span className="text-[9px] font-body tracking-[0.4em] text-foreground mt-1 uppercase opacity-80">Interiors</span>
+              </div>
             </Link>
           </div>
           
-          <div className="hidden md:flex items-center space-x-10">
-            {navLinks.map((link) => (
-              <Link
-                key={link.name}
-                href={link.href}
-                className="text-xs uppercase tracking-widest font-medium text-foreground/80 hover:text-primary transition-colors"
-              >
-                {link.name}
-              </Link>
-            ))}
-            <Button className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-none px-8 h-12 uppercase text-xs tracking-[0.2em] font-bold">
+          <div className="hidden md:flex items-center gap-12 lg:gap-16">
+            <div className="flex items-center space-x-10">
+              {navLinks.map((link) => (
+                <Link
+                  key={link.name}
+                  href={link.href}
+                  className="text-[10px] uppercase tracking-[0.2em] font-medium text-foreground/70 hover:text-primary transition-colors"
+                >
+                  {link.name}
+                </Link>
+              ))}
+            </div>
+            <Button className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-none px-8 h-12 uppercase text-[10px] tracking-[0.2em] font-bold">
               Inquire
             </Button>
           </div>
@@ -62,7 +80,7 @@ export default function Navbar() {
               key={link.name}
               href={link.href}
               onClick={() => setIsOpen(false)}
-              className="block px-3 py-4 text-sm font-medium uppercase tracking-[0.2em] text-foreground hover:text-primary transition-all"
+              className="block px-3 py-4 text-xs font-medium uppercase tracking-[0.2em] text-foreground hover:text-primary transition-all"
             >
               {link.name}
             </Link>
