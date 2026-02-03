@@ -1,4 +1,3 @@
-
 'use client';
 
 import Link from 'next/link';
@@ -75,9 +74,14 @@ export default function Footer() {
                 <MapPin className="h-5 w-5 text-primary shrink-0" />
                 <span className="text-xs uppercase tracking-wider">123 Design Avenue, Suite 456<br />Los Angeles, CA 90210</span>
               </li>
-              <li className="flex items-center space-x-4 text-muted-foreground">
-                <Phone className="h-5 w-5 text-primary shrink-0" />
-                <span className="text-xs uppercase tracking-wider">+1 (555) 123-4567</span>
+              <li className="flex flex-col space-y-2 text-muted-foreground">
+                <div className="flex items-center space-x-4">
+                  <Phone className="h-5 w-5 text-primary shrink-0" />
+                  <span className="text-xs uppercase tracking-wider">8097102555</span>
+                </div>
+                <div className="flex items-center space-x-4 pl-9">
+                  <span className="text-xs uppercase tracking-wider">9137250026</span>
+                </div>
               </li>
               <li className="flex items-center space-x-4 text-muted-foreground">
                 <Mail className="h-5 w-5 text-primary shrink-0" />

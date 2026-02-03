@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from 'react';
@@ -60,8 +59,9 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <h4 className="text-lg font-bold mb-2">Call Us</h4>
-                  <p className="text-muted-foreground">+1 (555) 123-4567</p>
-                  <p className="text-muted-foreground">Mon - Fri: 9am - 6pm PST</p>
+                  <p className="text-muted-foreground">8097102555</p>
+                  <p className="text-muted-foreground">9137250026</p>
+                  <p className="text-muted-foreground mt-2 text-xs opacity-70">Mon - Fri: 9am - 6pm PST</p>
                 </div>
               </div>
 
@@ -103,7 +103,7 @@ export default function ContactPage() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="space-y-2">
                     <Label htmlFor="phone">Phone Number</Label>
-                    <Input id="phone" placeholder="+1 (555) 000-0000" className="bg-accent/50 border-border" />
+                    <Input id="phone" placeholder="Enter your phone number" className="bg-accent/50 border-border" />
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="interest">Interested In</Label>
