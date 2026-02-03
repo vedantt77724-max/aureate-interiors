@@ -14,75 +14,69 @@
     },
     {
       "id": "project-1",
-      "description": "Modern Minimalist Penthouse with Floor-to-Ceiling Windows",
-      "imageUrl": "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?q=80&w=1080",
-      "imageHint": "modern living"
+      "description": "Sophisticated Dark Minimalist Living Space",
+      "imageUrl": "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=1080",
+      "imageHint": "dark luxury living"
     },
     {
       "id": "project-2",
-      "description": "Premium High-Gloss Modular Kitchen with Marble Island",
-      "imageUrl": "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?q=80&w=1080",
-      "imageHint": "modern kitchen"
+      "description": "Ultra-Modern Charcoal Kitchen with Marble Accents",
+      "imageUrl": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1080",
+      "imageHint": "dark luxury kitchen"
     },
     {
       "id": "project-3",
-      "description": "Elegant Classical Bedroom with Gold Trim and Velvet Textures",
+      "description": "Luxury Master Suite with Gold Inlays and Velvet Textures",
       "imageUrl": "https://images.unsplash.com/photo-1616594111701-a257a5f9c40b?q=80&w=1080",
-      "imageHint": "luxury bedroom"
+      "imageHint": "luxury bedroom gold"
     },
     {
       "id": "project-4",
-      "description": "High-Tech Executive Home Office with Custom Cabinetry",
+      "description": "Executive Home Office in Deep Teal and Dark Wood",
       "imageUrl": "https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1080",
-      "imageHint": "modern office"
+      "imageHint": "luxury home office"
     },
     {
       "id": "project-5",
-      "description": "Bespoke Art Deco Dining Room with Luxury Chandelier",
+      "description": "Dramatic Dining Room with Sculptural Lighting",
       "imageUrl": "https://images.unsplash.com/photo-1534349762230-e0cadf78f5db?q=80&w=1080",
-      "imageHint": "luxury dining"
+      "imageHint": "luxury dining room"
     },
     {
       "id": "project-6",
-      "description": "Spa-Inspired Contemporary Bathroom with Free-Standing Tub",
+      "description": "Contemporary Spa Bathroom with Slate Finishes",
       "imageUrl": "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?q=80&w=1080",
-      "imageHint": "modern bathroom"
+      "imageHint": "dark luxury bathroom"
     },
     {
       "id": "project-7",
-      "description": "Exquisite Dining Area with Gold Wall Accents",
-      "imageUrl": "https://images.unsplash.com/photo-1615529328331-f8917597711f?q=80&w=1080",
-      "imageHint": "elegant dining"
+      "description": "Stunning Open Concept Penthouse Lounge",
+      "imageUrl": "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?q=80&w=1080",
+      "imageHint": "penthouse luxury living"
     },
     {
       "id": "project-8",
-      "description": "Sleek Ultra-Modern Modular Kitchen Design",
-      "imageUrl": "https://images.unsplash.com/photo-1556912177-4500344b19cc?q=80&w=1080",
-      "imageHint": "modular kitchen"
+      "description": "Elegant Gallery Hallway with Integrated Lighting",
+      "imageUrl": "https://images.unsplash.com/photo-1615529328331-f8917597711f?q=80&w=1080",
+      "imageHint": "luxury hallway"
     },
     {
       "id": "project-9",
-      "description": "Serene Balcony Retreat with Luxury Swing and Greenery",
+      "description": "Private Balcony Retreat with Luxury Lounge Seating",
       "imageUrl": "https://images.unsplash.com/photo-1600607687644-c7171b42498f?q=80&w=1080",
-      "imageHint": "balcony swing"
+      "imageHint": "luxury balcony"
     },
     {
       "id": "project-10",
-      "description": "Sophisticated Master Bedroom Study Nook",
+      "description": "Bespoke Dressing Room with Custom Joinery",
       "imageUrl": "https://images.unsplash.com/photo-1616137422495-1e9e46e2aa77?q=80&w=1080",
-      "imageHint": "master bedroom"
+      "imageHint": "luxury walk-in closet"
     },
     {
       "id": "project-11",
-      "description": "Whimsical Kids Bedroom with Custom Headboard",
+      "description": "High-End Residential Entrance Lobby",
       "imageUrl": "https://images.unsplash.com/photo-1559599141-3816c07a7625?q=80&w=1080",
-      "imageHint": "kids bedroom"
-    },
-    {
-      "id": "team-lead",
-      "description": "Prerna, Lead Designer and Visionary",
-      "imageUrl": "https://images.unsplash.com/photo-1614317226858-a2bcad5498c0?q=80&w=1080",
-      "imageHint": "professional designer"
+      "imageHint": "luxury foyer"
     }
   ]
 }
