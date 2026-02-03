@@ -39,8 +39,7 @@ export default function ContactPage() {
       submissionDate: new Date().toISOString(),
     };
 
-    // Save to Firestore. To receive actual emails, you would typically use a 
-    // Firebase Extension like "Trigger Email" or a dedicated email API service.
+    // Save to Firestore.
     setDocumentNonBlocking(newDocRef, entry, { merge: true });
     
     setTimeout(() => {
@@ -73,8 +72,8 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <h4 className="text-lg font-bold mb-2 text-white">Email Us</h4>
-                  <p className="text-muted-foreground text-sm">services.aureate@gmail.com</p>
-                  <p className="text-muted-foreground text-sm">aureate.team@gmail.com</p>
+                  <p className="text-muted-foreground text-sm font-medium">services.aureate@gmail.com</p>
+                  <p className="text-muted-foreground text-sm font-medium">aureate.team@gmail.com</p>
                 </div>
               </div>
 
@@ -84,8 +83,8 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <h4 className="text-lg font-bold mb-2 text-white">Call Us</h4>
-                  <p className="text-muted-foreground text-sm">8097102555</p>
-                  <p className="text-muted-foreground text-sm">9137250026</p>
+                  <p className="text-muted-foreground text-sm font-bold">8097102555</p>
+                  <p className="text-muted-foreground text-sm font-bold">9137250026</p>
                   <p className="text-muted-foreground mt-2 text-xs opacity-60">Mon - Fri: 9am - 6pm IST</p>
                 </div>
               </div>
@@ -104,12 +103,6 @@ export default function ContactPage() {
                   </p>
                 </div>
               </div>
-            </div>
-
-            <div className="rounded-3xl overflow-hidden h-64 relative bg-secondary/50 border border-primary/10 shadow-inner flex items-center justify-center">
-               <div className="text-muted-foreground/50 font-medium italic p-8 text-center text-sm">
-                 Interactive Studio Map Loading for Hiranandani Estate...
-               </div>
             </div>
           </div>
 

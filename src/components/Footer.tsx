@@ -9,14 +9,13 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export default function Footer() {
   const logo = PlaceHolderImages.find(img => img.id === 'brand-logo');
-  const [mounted, setMounted] = useState(false);
+  const [currentYear, setCurrentYear] = useState<string>('');
 
   useEffect(() => {
-    setMounted(true);
+    setCurrentYear(new Date().getFullYear().toString());
   }, []);
 
   const instagramLink = "https://www.instagram.com/aureatedesignsbyprerna?igsh=enFqZzBiYzJycDYy&utm_source=qr";
-  const currentYear = mounted ? new Date().getFullYear() : '';
 
   return (
     <footer className="bg-secondary border-t border-primary/20 mt-20">
@@ -87,10 +86,10 @@ export default function Footer() {
               <li className="flex flex-col space-y-2 text-muted-foreground">
                 <div className="flex items-center space-x-4">
                   <Phone className="h-5 w-5 text-primary shrink-0" />
-                  <span className="text-xs uppercase tracking-wider">8097102555</span>
+                  <span className="text-xs uppercase tracking-wider font-semibold">8097102555</span>
                 </div>
                 <div className="flex items-center space-x-4 pl-9">
-                  <span className="text-xs uppercase tracking-wider">9137250026</span>
+                  <span className="text-xs uppercase tracking-wider font-semibold">9137250026</span>
                 </div>
               </li>
               <li className="flex flex-col space-y-2 text-muted-foreground">
@@ -115,7 +114,7 @@ export default function Footer() {
                 placeholder="Email Address" 
                 className="bg-background border border-primary/20 rounded-none px-4 py-3 text-xs w-full focus:outline-none focus:ring-1 focus:ring-primary placeholder:text-muted-foreground/50 text-white uppercase tracking-widest"
               />
-              <button className="bg-primary text-primary-foreground px-6 py-3 rounded-none text-[10px] font-bold uppercase tracking-[0.2em] hover:bg-primary/90 transition-colors shadow-lg">
+              <button type="button" className="bg-primary text-primary-foreground px-6 py-3 rounded-none text-[10px] font-bold uppercase tracking-[0.2em] hover:bg-primary/90 transition-colors shadow-lg">
                 Subscribe
               </button>
             </form>
