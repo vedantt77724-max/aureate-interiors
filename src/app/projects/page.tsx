@@ -1,0 +1,120 @@
+
+"use client";
+
+import { useState } from 'react';
+import Image from 'next/image';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { Button } from '@/components/ui/button';
+
+type Style = 'All' | 'Modern' | 'Minimalist' | 'Classic' | 'Industrial';
+type Room = 'All' | 'Living Room' | 'Kitchen' | 'Bedroom' | 'Office';
+
+export default function ProjectsPage() {
+  const [activeStyle, setActiveStyle] = useState<Style>('All');
+  const [activeRoom, setActiveRoom] = useState<Room>('All');
+
+  const styles: Style[] = ['All', 'Modern', 'Minimalist', 'Classic', 'Industrial'];
+  const rooms: Room[] = ['All', 'Living Room', 'Kitchen', 'Bedroom', 'Office'];
+
+  // Manually assigning categories for demo purposes
+  const allProjects = PlaceHolderImages.filter(img => img.id.startsWith('project-')).map((p, i) => ({
+    ...p,
+    style: styles[(i % (styles.length - 1)) + 1],
+    room: rooms[(i % (rooms.length - 1)) + 1],
+  }));
+
+  const filteredProjects = allProjects.filter(p => {
+    const styleMatch = activeStyle === 'All' || p.style === activeStyle;
+    const roomMatch = activeRoom === 'All' || p.room === activeRoom;
+    return styleMatch && roomMatch;
+  });
+
+  return (
+    <div className="py-16 md:py-24">
+      <div className="container mx-auto px-4">
+        <div className="max-w-3xl mb-16">
+          <span className="text-secondary font-semibold uppercase tracking-[0.2em] text-xs mb-4 block">Portfolio</span>
+          <h1 className="text-5xl md:text-6xl font-bold mb-8">Our Creative Portfolio</h1>
+          <p className="text-xl text-muted-foreground leading-relaxed">
+            From urban lofts to countryside estates, explore our curated selection of award-winning interior transformations.
+          </p>
+        </div>
+
+        {/* Filters */}
+        <div className="space-y-8 mb-16">
+          <div className="flex flex-col gap-4">
+            <h3 className="text-sm font-semibold uppercase tracking-widest text-muted-foreground">Filter by Style</h3>
+            <div className="flex flex-wrap gap-2">
+              {styles.map(style => (
+                <Button
+                  key={style}
+                  variant={activeStyle === style ? 'default' : 'outline'}
+                  onClick={() => setActiveStyle(style)}
+                  className="rounded-full px-6"
+                >
+                  {style}
+                </Button>
+              ))}
+            </div>
+          </div>
+          <div className="flex flex-col gap-4">
+            <h3 className="text-sm font-semibold uppercase tracking-widest text-muted-foreground">Filter by Room</h3>
+            <div className="flex flex-wrap gap-2">
+              {rooms.map(room => (
+                <Button
+                  key={room}
+                  variant={activeRoom === room ? 'secondary' : 'outline'}
+                  onClick={() => setActiveRoom(room)}
+                  className="rounded-full px-6"
+                >
+                  {room}
+                </Button>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Gallery Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {filteredProjects.length > 0 ? (
+            filteredProjects.map((project) => (
+              <div key={project.id} className="group relative">
+                <div className="aspect-[4/5] relative rounded-2xl overflow-hidden shadow-lg bg-accent">
+                  <Image
+                    src={project.imageUrl}
+                    alt={project.description}
+                    fill
+                    className="object-cover group-hover:scale-110 transition-transform duration-700"
+                    data-ai-hint={project.imageHint}
+                  />
+                  <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-8">
+                    <div className="flex gap-2 mb-4">
+                      <span className="text-[10px] uppercase font-bold tracking-widest px-3 py-1 bg-primary text-white rounded-full">
+                        {project.style}
+                      </span>
+                      <span className="text-[10px] uppercase font-bold tracking-widest px-3 py-1 bg-secondary text-white rounded-full">
+                        {project.room}
+                      </span>
+                    </div>
+                    <h3 className="text-white text-2xl font-bold">{project.description}</h3>
+                  </div>
+                </div>
+              </div>
+            ))
+          ) : (
+            <div className="col-span-full py-20 text-center">
+              <p className="text-2xl text-muted-foreground">No projects matching your selection. Try different filters.</p>
+              <Button 
+                variant="link" 
+                onClick={() => {setActiveStyle('All'); setActiveRoom('All');}}
+                className="text-primary mt-4"
+              >
+                Reset Filters
+              </Button>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}

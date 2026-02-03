@@ -1,3 +1,52 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-main",
+      "description": "Luxurious modern living room with gold accents",
+      "imageUrl": "https://images.unsplash.com/photo-1724582586529-62622e50c0b3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxtb2Rlcm4lMjBpbnRlcmlvcnxlbnwwfHx8fDE3NzAwODYzMzR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "modern interior"
+    },
+    {
+      "id": "project-1",
+      "description": "Minimalist Scandinavian living area",
+      "imageUrl": "https://images.unsplash.com/photo-1617363127851-7c89223b92cc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxtaW5pbWFsaXN0JTIwcm9vbXxlbnwwfHx8fDE3NzAxMzk1NjZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "minimalist room"
+    },
+    {
+      "id": "project-2",
+      "description": "Industrial loft kitchen",
+      "imageUrl": "https://images.unsplash.com/photo-1724627559517-a0e5a2096760?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxpbmR1c3RyaWFsJTIwa2l0Y2hlbnxlbnwwfHx8fDE3NzAxMzk1NjR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "industrial kitchen"
+    },
+    {
+      "id": "project-3",
+      "description": "Elegant classic bedroom",
+      "imageUrl": "https://images.unsplash.com/photo-1765434669956-afcd50058d69?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxjbGFzc2ljJTIwYmVkcm9vbXxlbnwwfHx8fDE3NzAxMzk1NjV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "classic bedroom"
+    },
+    {
+      "id": "project-4",
+      "description": "Modern home office",
+      "imageUrl": "https://images.unsplash.com/photo-1623177623442-979c1e42c255?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxtb2Rlcm4lMjBvZmZpY2V8ZW58MHx8fHwxNzcwMDQzNDk5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "modern office"
+    },
+    {
+      "id": "project-5",
+      "description": "Art deco dining room",
+      "imageUrl": "https://images.unsplash.com/photo-1505409628601-edc9af17fda6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxkaW5pbmclMjByb29tfGVufDB8fHx8MTc3MDEyNDg1OXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "dining room"
+    },
+    {
+      "id": "project-6",
+      "description": "Contemporary bathroom design",
+      "imageUrl": "https://images.unsplash.com/photo-1704428381342-ea9df943619e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxtb2Rlcm4lMjBiYXRocm9vbXxlbnwwfHx8fDE3NzAxMDA1NjN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "modern bathroom"
+    },
+    {
+      "id": "team-lead",
+      "description": "Lead Designer Portrait",
+      "imageUrl": "https://images.unsplash.com/photo-1614317226858-a2bcad5498c0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjBkZXNpZ25lcnxlbnwwfHx8fDE3NzAxMzk1NjV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "professional designer"
+    }
+  ]
 }
