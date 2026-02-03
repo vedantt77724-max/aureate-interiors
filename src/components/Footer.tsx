@@ -25,7 +25,7 @@ export default function Footer() {
           <div className="col-span-1">
             <Link href="/" className="flex items-center gap-3 mb-6">
               {logo && (
-                <div className="relative w-10 h-10 overflow-hidden rounded-full border border-primary/30 bg-background/50">
+                <div className="relative w-12 h-12 overflow-hidden rounded-full border border-primary/30 bg-background/50">
                   <Image 
                     src={logo.imageUrl} 
                     alt="Aureate Logo" 
