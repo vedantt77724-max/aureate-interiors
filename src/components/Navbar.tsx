@@ -29,7 +29,7 @@ export default function Navbar() {
           <div className="flex-shrink-0 lg:mr-40"> 
             <Link href="/" className="flex items-center gap-5 group">
               {logo && (
-                <div className="relative w-14 h-14 overflow-hidden rounded-full border border-primary/30 group-hover:border-primary transition-all duration-300 shadow-lg">
+                <div className="relative w-14 h-14 overflow-hidden rounded-full border border-primary/30 group-hover:border-primary transition-all duration-300 shadow-lg bg-secondary">
                   <Image 
                     src={logo.imageUrl} 
                     alt="Aureate Logo" 
