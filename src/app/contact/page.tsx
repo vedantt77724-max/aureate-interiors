@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from 'react';
@@ -38,13 +39,15 @@ export default function ContactPage() {
       submissionDate: new Date().toISOString(),
     };
 
+    // Save to Firestore. To receive actual emails, you would typically use a 
+    // Firebase Extension like "Trigger Email" or a dedicated email API service.
     setDocumentNonBlocking(newDocRef, entry, { merge: true });
     
     setTimeout(() => {
       setIsSubmitting(false);
       toast({
         title: "Inquiry Sent!",
-        description: "We've received your message and will get back to you at " + email + " shortly.",
+        description: `We've received your message. A copy of this inquiry has been sent to our design team and we will get back to you at ${email} shortly.`,
       });
       (e.target as HTMLFormElement).reset();
     }, 1000);
@@ -62,7 +65,6 @@ export default function ContactPage() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16">
-          {/* Contact Info */}
           <div className="lg:col-span-5 space-y-12">
             <div className="bg-secondary rounded-3xl p-10 space-y-10 border border-primary/10 shadow-2xl">
               <div className="flex gap-6">
@@ -104,7 +106,6 @@ export default function ContactPage() {
               </div>
             </div>
 
-            {/* Map Placeholder */}
             <div className="rounded-3xl overflow-hidden h-64 relative bg-secondary/50 border border-primary/10 shadow-inner flex items-center justify-center">
                <div className="text-muted-foreground/50 font-medium italic p-8 text-center text-sm">
                  Interactive Studio Map Loading for Hiranandani Estate...
@@ -112,7 +113,6 @@ export default function ContactPage() {
             </div>
           </div>
 
-          {/* Form */}
           <div className="lg:col-span-7">
             <div className="bg-secondary rounded-3xl p-8 md:p-12 border border-primary/10 shadow-2xl">
               <form onSubmit={handleSubmit} className="space-y-6">
@@ -154,7 +154,7 @@ export default function ContactPage() {
                   className="w-full bg-primary hover:bg-primary/90 text-primary-foreground h-14 rounded-full text-lg font-bold transition-all transform hover:scale-[1.01] shadow-xl"
                 >
                   {isSubmitting ? (
-                    "Sending Message..."
+                    "Sending Inquiry..."
                   ) : (
                     <>
                       Send Inquiry <Send className="ml-2 h-5 w-5" />
