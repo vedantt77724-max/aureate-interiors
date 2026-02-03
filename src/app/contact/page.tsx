@@ -48,8 +48,8 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <h4 className="text-lg font-bold mb-2">Email Us</h4>
-                  <p className="text-muted-foreground">hello@aureateinteriors.com</p>
-                  <p className="text-muted-foreground">projects@aureateinteriors.com</p>
+                  <p className="text-muted-foreground">services.aureate@gmail.com</p>
+                  <p className="text-muted-foreground">aureate.team@gmail.com</p>
                 </div>
               </div>
 
@@ -83,7 +83,7 @@ export default function ContactPage() {
             {/* Map Placeholder */}
             <div className="rounded-3xl overflow-hidden h-64 relative bg-muted border border-border shadow-inner">
                <div className="absolute inset-0 flex items-center justify-center text-muted-foreground font-medium italic p-8 text-center">
-                 Interactive Studio Map Loading for Thane Estate...
+                 Interactive Studio Map Loading for Hiranandani Estate...
                </div>
             </div>
           </div>

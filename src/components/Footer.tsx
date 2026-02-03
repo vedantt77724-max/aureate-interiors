@@ -88,9 +88,14 @@ export default function Footer() {
                   <span className="text-xs uppercase tracking-wider">9137250026</span>
                 </div>
               </li>
-              <li className="flex items-center space-x-4 text-muted-foreground">
-                <Mail className="h-5 w-5 text-primary shrink-0" />
-                <span className="text-xs uppercase tracking-wider">concierge@aureate.design</span>
+              <li className="flex flex-col space-y-2 text-muted-foreground">
+                <div className="flex items-center space-x-4">
+                  <Mail className="h-5 w-5 text-primary shrink-0" />
+                  <span className="text-xs uppercase tracking-wider">services.aureate@gmail.com</span>
+                </div>
+                <div className="flex items-center space-x-4 pl-9">
+                  <span className="text-xs uppercase tracking-wider">aureate.team@gmail.com</span>
+                </div>
               </li>
             </ul>
           </div>
