@@ -1,0 +1,111 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * AUREATE SHOWCASE SECURITY RULES
+     * 
+     * CORE PHILOSOPHY:
+     * This ruleset implements a public-facing showcase model for an interior design firm. 
+     * It prioritizes high visibility for marketing content (Projects and Services) while 
+     * securing private communication (Contact Form Submissions).
+     * 
+     * DATA STRUCTURE:
+     * - /projects/{projectId}: Publicly readable marketing gallery.
+     * - /services/{serviceId}: Publicly readable list of firm offerings.
+     * - /contactFormEntries/{contactFormEntryId}: Write-only for public visitors, 
+     *   restricted access for firm administrators.
+     * 
+     * KEY SECURITY DECISIONS:
+     * 1. Public Marketing: Projects and services are globally readable to maximize SEO and 
+     *    user engagement.
+     * 2. Protected Management: Content creation and modification are restricted to 
+     *    authenticated users. In this prototyping phase, any authenticated user is 
+     *    granted management rights; production environments should transition to 
+     *    Role-Based Access Control (RBAC).
+     * 3. Contact Privacy: To prevent data scraping and maintain lead privacy, contact 
+     *    form submissions are not publicly listable or readable.
+     * 4. Structural Integrity: Basic checks ensure that internal 'id' fields remain 
+     *    consistent with the document path and are immutable after creation.
+     * 
+     * DENORMALIZATION FOR AUTHORIZATION:
+     * This schema currently relies on top-level collections. As the application scales, 
+     * if specific projects are assigned to individual designers, ownership fields (e.g., designerId) 
+     * should be denormalized directly onto the project documents to avoid costly get() calls 
+     * across collections.
+     */
+
+    // --- Helper Functions ---
+
+    /** Checks if the user is authenticated. */
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    /** Verifies the document exists and the user is signed in for modification operations. */
+    function canModify() {
+      return isSignedIn() && resource != null;
+    }
+
+    /** 
+     * Validates relational integrity:
+     * 1. On Create: The internal ID must match the path ID.
+     * 2. On Update: The internal ID must be immutable.
+     */
+    function isValidId(docId) {
+      return (request.resource.data.id == docId) || (request.resource.data.id == resource.data.id);
+    }
+
+    // --- Collection Rules ---
+
+    /**
+     * @description Rules for the interior design project gallery. Publicly readable, managed by auth users.
+     * @path /projects/{projectId}
+     * @allow get, list: if true; (Public)
+     * @allow create, update: (signed-in user)
+     * @deny create: if !isSignedIn(); (Anonymous users cannot modify gallery)
+     * @principle Public Read with Owner-Only Writes (Modified for Prototyping).
+     */
+    match /projects/{projectId} {
+      allow get, list: if true;
+      // CRITICAL: Cannot implement strict owner-only writes as 'Project' entity lacks an 'ownerId' field.
+      // Defaulting to all authenticated users for manual editing during prototyping.
+      allow create: if isSignedIn() && request.resource.data.id == projectId;
+      allow update: if canModify() && isValidId(projectId);
+      allow delete: if canModify();
+    }
+
+    /**
+     * @description Rules for the firm's services. Publicly readable, managed by auth users.
+     * @path /services/{serviceId}
+     * @allow get, list: if true; (Public)
+     * @allow create: if isSignedIn(); (Manual firm update)
+     * @deny update: if !isSignedIn(); (Prevents unauthorized changes to service offerings)
+     * @principle Public Read with Owner-Only Writes (Modified for Prototyping).
+     */
+    match /services/{serviceId} {
+      allow get, list: if true;
+      // CRITICAL: Cannot implement strict owner-only writes as 'Service' entity lacks an 'ownerId' field.
+      // Defaulting to all authenticated users for manual editing during prototyping.
+      allow create: if isSignedIn() && request.resource.data.id == serviceId;
+      allow update: if canModify() && isValidId(serviceId);
+      allow delete: if canModify();
+    }
+
+    /**
+     * @description Rules for contact form submissions. Public can submit, only firm can read.
+     * @path /contactFormEntries/{contactFormEntryId}
+     * @allow create: if true; (Public submission)
+     * @allow get, list, delete: if isSignedIn(); (Firm management)
+     * @deny get, list: if !isSignedIn(); (Prevents public scraping of user contact data)
+     * @principle Secure Submission Pattern: Public write, private read.
+     */
+    match /contactFormEntries/{contactFormEntryId} {
+      allow create: if request.resource.data.id == contactFormEntryId;
+      allow get, list: if isSignedIn();
+      allow update: if false; // Contact entries are immutable records once submitted.
+      allow delete: if canModify();
+    }
+
+  }
+}
