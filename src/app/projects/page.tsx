@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import Image from 'next/image';
 import { useFirestore, useCollection, useMemoFirebase } from '@/firebase';
 import { collection, query, orderBy } from 'firebase/firestore';
@@ -15,6 +15,12 @@ type Room = 'All' | 'Living Room' | 'Kitchen' | 'Bedroom' | 'Office' | 'Outdoor'
 export default function ProjectsPage() {
   const [activeStyle, setActiveStyle] = useState<Style>('All');
   const [activeRoom, setActiveRoom] = useState<Room>('All');
+  const [mounted, setMounted] = useState(false);
+
+  // Use useEffect to detect when the component has mounted on the client.
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const db = useFirestore();
   const projectsRef = useMemoFirebase(() => query(collection(db, 'projects'), orderBy('title', 'asc')), [db]);
@@ -23,25 +29,42 @@ export default function ProjectsPage() {
   const styles: Style[] = ['All', 'Modern', 'Minimalist', 'Classic', 'Industrial'];
   const rooms: Room[] = ['All', 'Living Room', 'Kitchen', 'Bedroom', 'Office', 'Outdoor'];
 
-  // Combine Firestore projects with placeholders if Firestore is empty
-  const displayProjects = (firestoreProjects && firestoreProjects.length > 0) 
-    ? firestoreProjects 
-    : PlaceHolderImages.filter(img => img.id.startsWith('project-')).map((p) => {
-        let style: Style = 'Modern';
-        let room: Room = 'Living Room';
-        if (p.id === 'project-1') { style = 'Minimalist'; room = 'Living Room'; }
-        else if (p.id === 'project-2') { style = 'Industrial'; room = 'Kitchen'; }
-        else if (p.id === 'project-3') { style = 'Classic'; room = 'Bedroom'; }
-        else if (p.id === 'project-4') { style = 'Modern'; room = 'Office'; }
-        else if (p.id === 'project-5') { style = 'Classic'; room = 'Living Room'; }
-        return { ...p, style, room, title: p.description.split(' ').slice(0, 3).join(' ') };
-      });
+  // Combine Firestore projects with placeholders if Firestore is empty.
+  // We use useMemo to ensure the calculation is stable.
+  const displayProjects = useMemo(() => {
+    const basePlaceholders = PlaceHolderImages.filter(img => img.id.startsWith('project-')).map((p) => {
+      let style: Style = 'Modern';
+      let room: Room = 'Living Room';
+      if (p.id === 'project-1') { style = 'Minimalist'; room = 'Living Room'; }
+      else if (p.id === 'project-2') { style = 'Industrial'; room = 'Kitchen'; }
+      else if (p.id === 'project-3') { style = 'Classic'; room = 'Bedroom'; }
+      else if (p.id === 'project-4') { style = 'Modern'; room = 'Office'; }
+      else if (p.id === 'project-5') { style = 'Classic'; room = 'Living Room'; }
+      return { 
+        ...p, 
+        style, 
+        room, 
+        title: p.description.split(' ').slice(0, 3).join(' ') 
+      };
+    });
 
-  const filteredProjects = displayProjects.filter(p => {
-    const styleMatch = activeStyle === 'All' || p.style === activeStyle;
-    const roomMatch = activeRoom === 'All' || p.room === activeRoom;
-    return styleMatch && roomMatch;
-  });
+    // During hydration (server render and initial client render), 'mounted' is false.
+    // We strictly use placeholders to ensure the HTML matches perfectly.
+    if (!mounted) return basePlaceholders;
+
+    // After mounting, we can safely switch to Firestore data if it exists.
+    return (firestoreProjects && firestoreProjects.length > 0) 
+      ? firestoreProjects 
+      : basePlaceholders;
+  }, [firestoreProjects, mounted]);
+
+  const filteredProjects = useMemo(() => {
+    return displayProjects.filter(p => {
+      const styleMatch = activeStyle === 'All' || p.style === activeStyle;
+      const roomMatch = activeRoom === 'All' || p.room === activeRoom;
+      return styleMatch && roomMatch;
+    });
+  }, [displayProjects, activeStyle, activeRoom]);
 
   return (
     <div className="py-16 md:py-24">
@@ -89,7 +112,7 @@ export default function ProjectsPage() {
         </div>
 
         {/* Gallery Grid */}
-        {isLoading ? (
+        {(isLoading && mounted) ? (
           <div className="flex justify-center py-20"><Loader2 className="h-10 w-10 animate-spin text-primary" /></div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
