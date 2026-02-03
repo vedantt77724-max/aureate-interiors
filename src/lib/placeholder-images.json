@@ -67,6 +67,12 @@
       "imageHint": "balcony swing"
     },
     {
+      "id": "project-10",
+      "description": "Sophisticated Master Bedroom with Integrated Study",
+      "imageUrl": "https://images.unsplash.com/photo-1616594111701-a257a5f9c40b?q=80&w=1080",
+      "imageHint": "bedroom study"
+    },
+    {
       "id": "team-lead",
       "description": "Lead Designer Portrait",
       "imageUrl": "https://images.unsplash.com/photo-1614317226858-a2bcad5498c0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjBkZXNpZ25lcnxlbnwwfHx8fDE3NzAxMzk1NjV8MA&ixlib=rb-4.1.0&q=80&w=1080",
