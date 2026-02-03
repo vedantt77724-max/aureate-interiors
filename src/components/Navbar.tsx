@@ -4,13 +4,14 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, Instagram } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const logo = PlaceHolderImages.find(img => img.id === 'brand-logo');
+  const instagramLink = "https://www.instagram.com/aureatedesignsbyprerna?igsh=enFqZzBiYzJycDYy&utm_source=qr";
 
   const navLinks = [
     { name: 'Home', href: '/' },
@@ -24,7 +25,7 @@ export default function Navbar() {
     <nav className="sticky top-0 z-50 bg-background/95 backdrop-blur-md border-b border-primary/20">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-24">
-          <div className="flex-shrink-0 md:mr-16">
+          <div className="flex-shrink-0 md:mr-32">
             <Link href="/" className="flex items-center gap-4 group">
               {logo && (
                 <div className="relative w-12 h-12 overflow-hidden rounded-full border border-primary/30 group-hover:border-primary transition-colors">
@@ -56,9 +57,19 @@ export default function Navbar() {
                 </Link>
               ))}
             </div>
-            <Button className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-none px-8 h-12 uppercase text-[10px] tracking-[0.2em] font-bold">
-              Inquire
-            </Button>
+            <div className="flex items-center gap-6">
+              <Link 
+                href={instagramLink} 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="text-primary hover:text-primary/80 transition-colors"
+              >
+                <Instagram className="h-5 w-5" />
+              </Link>
+              <Button asChild className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-none px-8 h-12 uppercase text-[10px] tracking-[0.2em] font-bold">
+                <Link href="/contact">Inquire</Link>
+              </Button>
+            </div>
           </div>
 
           <div className="md:hidden flex items-center">
@@ -85,9 +96,17 @@ export default function Navbar() {
               {link.name}
             </Link>
           ))}
-          <div className="pt-4">
-            <Button className="w-full bg-primary hover:bg-primary/90 text-primary-foreground rounded-none h-14 uppercase tracking-widest font-bold">
-              Inquire Now
+          <div className="pt-4 space-y-4">
+            <Link 
+              href={instagramLink} 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 px-3 text-xs uppercase tracking-widest text-primary font-bold"
+            >
+              <Instagram className="h-4 w-4" /> Instagram
+            </Link>
+            <Button asChild className="w-full bg-primary hover:bg-primary/90 text-primary-foreground rounded-none h-14 uppercase tracking-widest font-bold">
+              <Link href="/contact">Inquire Now</Link>
             </Button>
           </div>
         </div>

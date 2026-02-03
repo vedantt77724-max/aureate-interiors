@@ -1,11 +1,21 @@
 
+'use client';
+
 import Link from 'next/link';
 import Image from 'next/image';
+import { useState, useEffect } from 'react';
 import { Instagram, Facebook, Twitter, Mail, Phone, MapPin } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export default function Footer() {
   const logo = PlaceHolderImages.find(img => img.id === 'brand-logo');
+  const [currentYear, setCurrentYear] = useState<number | null>(null);
+
+  useEffect(() => {
+    setCurrentYear(new Date().getFullYear());
+  }, []);
+
+  const instagramLink = "https://www.instagram.com/aureatedesignsbyprerna?igsh=enFqZzBiYzJycDYy&utm_source=qr";
 
   return (
     <footer className="bg-secondary border-t border-primary/20 mt-20">
@@ -30,7 +40,7 @@ export default function Footer() {
               We design to inspire. Crafting timeless interiors that reflect your unique story with modern elegance and functional luxury.
             </p>
             <div className="flex space-x-6">
-              <Link href="#" className="text-primary/60 hover:text-primary transition-colors">
+              <Link href={instagramLink} target="_blank" rel="noopener noreferrer" className="text-primary/60 hover:text-primary transition-colors">
                 <Instagram className="h-5 w-5" />
               </Link>
               <Link href="#" className="text-primary/60 hover:text-primary transition-colors">
@@ -87,7 +97,7 @@ export default function Footer() {
         </div>
 
         <div className="border-t border-primary/10 mt-20 pt-10 flex flex-col md:flex-row justify-between items-center text-[9px] uppercase tracking-[0.3em] text-muted-foreground/60">
-          <p>© {new Date().getFullYear()} Aureate Interiors. We Design To Inspire.</p>
+          <p>© {currentYear || '...'} Aureate Interiors. We Design To Inspire.</p>
           <div className="flex space-x-8 mt-6 md:mt-0">
             <Link href="#" className="hover:text-primary">Privacy Policy</Link>
             <Link href="#" className="hover:text-primary">Terms of Service</Link>
