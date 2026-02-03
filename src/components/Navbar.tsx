@@ -24,7 +24,7 @@ export default function Navbar() {
     <nav className="sticky top-0 z-50 bg-background/95 backdrop-blur-md border-b border-primary/20">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-24">
-          <div className="flex-shrink-0">
+          <div className="flex-shrink-0 md:mr-16">
             <Link href="/" className="flex items-center gap-4 group">
               {logo && (
                 <div className="relative w-12 h-12 overflow-hidden rounded-full border border-primary/30 group-hover:border-primary transition-colors">
@@ -44,13 +44,13 @@ export default function Navbar() {
             </Link>
           </div>
           
-          <div className="hidden md:flex items-center gap-12 lg:gap-16">
-            <div className="flex items-center space-x-10">
+          <div className="hidden md:flex items-center gap-10 lg:gap-14 flex-1 justify-end">
+            <div className="flex items-center space-x-8 lg:space-x-12">
               {navLinks.map((link) => (
                 <Link
                   key={link.name}
                   href={link.href}
-                  className="text-[10px] uppercase tracking-[0.2em] font-medium text-foreground/70 hover:text-primary transition-colors"
+                  className="text-[10px] uppercase tracking-[0.2em] font-medium text-foreground/70 hover:text-primary transition-colors whitespace-nowrap"
                 >
                   {link.name}
                 </Link>
