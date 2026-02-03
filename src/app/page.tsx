@@ -20,7 +20,7 @@ export default function Home() {
               src={heroImg.imageUrl}
               alt={heroImg.description}
               fill
-              className="object-cover brightness-75"
+              className="object-cover brightness-[0.6]"
               priority
               data-ai-hint={heroImg.imageHint}
             />
@@ -32,7 +32,7 @@ export default function Home() {
               Spaces That <span className="text-primary italic">Inspire</span> Your Story
             </h1>
             <p className="text-xl text-white/90 mb-8 max-w-xl leading-relaxed">
-              Experience the perfect blend of luxury and functionality. Aureate Interiors brings sophisticated design to your most cherished spaces.
+              Experience the perfect blend of luxury and functionality. Aureate Interiors brings sophisticated dark-themed design to your most cherished spaces.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-full px-8 text-lg">
